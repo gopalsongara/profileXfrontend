@@ -8,13 +8,13 @@ const api = axios.create({
 });
 
 // 🔥 optional: log base URL once
-console.log("API URL:", API);
+
 
 // 🔥 interceptor (error handling improve)
 api.interceptors.response.use(
   (res) => res,
   async (err) => {
-    console.log("API ERROR:", err.response?.data || err.message);
+   
     return Promise.reject(err);
   }
 );
@@ -25,7 +25,7 @@ const retryRequest = async (fn, retries = 2) => {
     return await fn();
   } catch (err) {
     if (retries > 0) {
-      console.log("Retrying request...");
+    
       return retryRequest(fn, retries - 1);
     }
     throw err;
