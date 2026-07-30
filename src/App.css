@@ -1,0 +1,17 @@
+*{
+    
+    box-sizing: border-box;
+}
+
+
+ body,
+ html
+ #root {
+
+    width: 100%;
+    background-color: rgb(43, 39, 39);
+    color: whitesmoke;
+  
+
+ }
+
