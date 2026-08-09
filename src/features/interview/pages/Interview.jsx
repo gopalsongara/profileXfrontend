@@ -34,12 +34,17 @@ const Interview = () => {
   const navigate = useNavigate()
 
 
+  console.log(report)
+
+
   useEffect(() => {
     if(interviewId){
       
       
 
       fetchReport(interviewId)
+
+           
 
    
 
@@ -131,16 +136,37 @@ const Interview = () => {
                 Review your performance gaps, answer strategy, and preparation plan for the upcoming frontend interview.
               </p>
             </div>
+
+
+         <div className="flex flex-col gap-3 rounded-3xl border border-[#334155] bg-[#0f172a]/80 px-5 py-4 text-sm">
+              <div className="flex items-center justify-between text-gray-300">
+                <span>ATS score</span>
+                <span className="font-semibold text-white">{report.Atsscore}%</span>
+              </div>
+
+              <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-gradient-to-r from-green-500 to-yellow-400" style={{ width: `${report.Atsscore}%` }} />
+              </div>
+              
+              <p className="text-xs text-gray-500">Updated just now • AI-generated insights</p>
+            </div>
+
+
+
+
             <div className="flex flex-col gap-3 rounded-3xl border border-[#334155] bg-[#0f172a]/80 px-5 py-4 text-sm">
               <div className="flex items-center justify-between text-gray-300">
                 <span>match score</span>
                 <span className="font-semibold text-white">{report.matchscore}%</span>
               </div>
+
               <div className="h-2 overflow-hidden rounded-full bg-white/10">
                 <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" style={{ width: `${report.matchscore}%` }} />
               </div>
+              
               <p className="text-xs text-gray-500">Updated just now • AI-generated insights</p>
             </div>
+
           </div>
         </section>
 
